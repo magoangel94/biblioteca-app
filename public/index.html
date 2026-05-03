@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav>
+    <h1>📚 Biblioteca</h1>
+    <div class="nav-links">
+      <a href="index.html" class="activo">Catálogo</a>
+      <a href="usuarios.html">Usuarios</a>
+      <a href="prestamos.html">Préstamos</a>
+    </div>
+  </nav>
+
+  <div class="contenedor">
+
+    <div class="card">
+      <h2>Agregar libro</h2>
+      <div class="form-grupo">
+        <input type="text" id="titulo" placeholder="Título del libro">
+        <input type="text" id="autor" placeholder="Autor">
+        <select id="categoria">
+          <option value="Novela">Novela</option>
+          <option value="Ciencia">Ciencia</option>
+          <option value="Historia">Historia</option>
+          <option value="Tecnología">Tecnología</option>
+          <option value="Infantil">Infantil</option>
+          <option value="Otro">Otro</option>
+        </select>
+        <input type="number" id="stock" placeholder="Stock" min="1" value="1">
+        <button onclick="crearLibro()">Agregar libro</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Buscar libros</h2>
+      <div class="buscador">
+        <input type="text" id="busqueda" placeholder="Buscar por título o autor...">
+        <button onclick="buscarLibros()">Buscar</button>
+        <button class="btn-secundario" onclick="cargarLibros()">Ver todos</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Catálogo <span id="total"></span></h2>
+      <div id="lista-libros" class="grid-libros"></div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

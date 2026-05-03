@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Préstamos — Biblioteca</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav>
+    <h1>📚 Biblioteca</h1>
+    <div class="nav-links">
+      <a href="index.html">Catálogo</a>
+      <a href="usuarios.html">Usuarios</a>
+      <a href="prestamos.html" class="activo">Préstamos</a>
+    </div>
+  </nav>
+
+  <div class="contenedor">
+
+    <div class="card">
+      <h2>Registrar préstamo</h2>
+      <div class="form-grupo">
+        <select id="libro-select">
+          <option value="">Selecciona un libro...</option>
+        </select>
+        <select id="usuario-select">
+          <option value="">Selecciona un usuario...</option>
+        </select>
+        <label>Fecha de devolución:</label>
+        <input type="date" id="fecha-devolucion">
+        <button onclick="crearPrestamo()">Registrar préstamo</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Préstamos activos</h2>
+      <div id="lista-prestamos"></div>
+    </div>
+
+  </div>
+
+  <script src="prestamos.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Biblioteca</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    .login-box { background: white; padding: 2rem; border-radius: 16px; width: 100%; max-width: 400px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    .login-box h2 { text-align: center; margin-bottom: 1.5rem; color: #2b4c7e; font-size: 1.5rem; }
+    .tabs { display: flex; margin-bottom: 1.5rem; border-bottom: 2px solid #e2e8f0; }
+    .tab { flex: 1; padding: 0.6rem; text-align: center; cursor: pointer; font-weight: 500; color: #718096; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s; }
+    .tab.activo { color: #2b4c7e; border-bottom-color: #2b4c7e; }
+    .seccion { display: none; }
+    .seccion.activo { display: flex; flex-direction: column; gap: 0.75rem; }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>📚 Biblioteca</h2>
+
+    <div class="tabs">
+      <div class="tab activo" onclick="mostrarTab('login')">Iniciar sesión</div>
+      <div class="tab" onclick="mostrarTab('registro')">Registrarse</div>
+    </div>
+
+    <div id="login" class="seccion activo">
+      <input type="email" id="login-email" placeholder="Correo electrónico">
+      <input type="password" id="login-password" placeholder="Contraseña">
+      <button onclick="iniciarSesion()">Entrar</button>
+      <p id="login-error" style="color:#e53e3e;font-size:0.85rem;display:none"></p>
+    </div>
+
+    <div id="registro" class="seccion">
+      <input type="text" id="reg-nombre" placeholder="Nombre completo">
+      <input type="text" id="reg-cedula" placeholder="Cédula">
+      <input type="email" id="reg-email" placeholder="Correo electrónico">
+      <input type="password" id="reg-password" placeholder="Contraseña (mínimo 6 caracteres)">
+      <select id="reg-rol">
+        <option value="lector">Lector</option>
+        <option value="bibliotecario">Bibliotecario</option>
+      </select>
+      <button onclick="registrarse()">Crear cuenta</button>
+      <p id="reg-error" style="color:#e53e3e;font-size:0.85rem;display:none"></p>
+    </div>
+  </div>
+
+  <script>
+    function mostrarTab(tab) {
+      document.querySelectorAll('.tab').forEach((t, i) => {
+        t.classList.toggle('activo', (i === 0 && tab === 'login') || (i === 1 && tab === 'registro'));
+      });
+      document.getElementById('login').classList.toggle('activo', tab === 'login');
+      document.getElementById('registro').classList.toggle('activo', tab === 'registro');
+    }
+
+    async function iniciarSesion() {
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const errorEl = document.getElementById('login-error');
+
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('usuario', JSON.stringify(data.usuario));
+        window.location.href = '/index.html';
+      } else {
+        errorEl.textContent = data.mensaje;
+        errorEl.style.display = 'block';
+      }
+    }
+
+    async function registrarse() {
+      const datos = {
+        nombre: document.getElementById('reg-nombre').value.trim(),
+        cedula: document.getElementById('reg-cedula').value.trim(),
+        email: document.getElementById('reg-email').value.trim(),
+        password: document.getElementById('reg-password').value,
+        rol: document.getElementById('reg-rol').value
+      };
+      const errorEl = document.getElementById('reg-error');
+
+      const res = await fetch('/api/auth/registro', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(datos)
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('usuario', JSON.stringify(data.usuario));
+        window.location.href = '/index.html';
+      } else {
+        errorEl.textContent = data.mensaje;
+        errorEl.style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>
