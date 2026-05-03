@@ -3,7 +3,8 @@ const jwt = require('jsonwebtoken');
 
 // Registrar usuario
 const registro = async (req, res) => {
-  try {
+    try {
+       console.log('📦 Datos recibidos:', req.body);
     const { nombre, cedula, email, password, telefono, rol } = req.body;
 
     const existeEmail = await Usuario.findOne({ email });

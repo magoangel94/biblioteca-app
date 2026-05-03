@@ -41,6 +41,8 @@
         <option value="lector">Lector</option>
         <option value="bibliotecario">Bibliotecario</option>
       </select>
+      <p id="reg-exito" style="color:#276749;background:#c6f6d5;padding:0.6rem;border-radius:8px;font-size:0.85rem;display:none"></p>
+<p id="reg-error" style="color:#e53e3e;font-size:0.85rem;display:none"></p>
       <button onclick="registrarse()">Crear cuenta</button>
       <p id="reg-error" style="color:#e53e3e;font-size:0.85rem;display:none"></p>
     </div>
@@ -77,33 +79,70 @@
         errorEl.style.display = 'block';
       }
     }
+async function registrarse() {
+  const datos = {
+    nombre: document.getElementById('reg-nombre').value.trim(),
+    cedula: document.getElementById('reg-cedula').value.trim(),
+    email: document.getElementById('reg-email').value.trim(),
+    password: document.getElementById('reg-password').value,
+    rol: document.getElementById('reg-rol').value
+  };
 
-    async function registrarse() {
-      const datos = {
-        nombre: document.getElementById('reg-nombre').value.trim(),
-        cedula: document.getElementById('reg-cedula').value.trim(),
-        email: document.getElementById('reg-email').value.trim(),
-        password: document.getElementById('reg-password').value,
-        rol: document.getElementById('reg-rol').value
-      };
-      const errorEl = document.getElementById('reg-error');
+  const errorEl = document.getElementById('reg-error');
+  const exitoEl = document.getElementById('reg-exito');
+  errorEl.style.display = 'none';
+  exitoEl.style.display = 'none';
 
-      const res = await fetch('/api/auth/registro', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(datos)
-      });
+  if (!datos.nombre || !datos.cedula || !datos.email || !datos.password) {
+    errorEl.textContent = 'Todos los campos son obligatorios';
+    errorEl.style.display = 'block';
+    return;
+  }
 
-      const data = await res.json();
+  if (datos.password.length < 6) {
+    errorEl.textContent = 'La contraseña debe tener mínimo 6 caracteres';
+    errorEl.style.display = 'block';
+    return;
+  }
 
-      if (res.ok) {
-        localStorage.setItem('token', data.token);
-        localStorage.setItem('usuario', JSON.stringify(data.usuario));
+  try {
+    const res = await fetch('/api/auth/registro', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(datos)
+    });
+
+    const data = await res.json();
+
+    if (res.ok) {
+      // Limpiar campos
+      document.getElementById('reg-nombre').value = '';
+      document.getElementById('reg-cedula').value = '';
+      document.getElementById('reg-email').value = '';
+      document.getElementById('reg-password').value = '';
+      document.getElementById('reg-rol').value = 'lector';
+
+      // Mostrar mensaje de éxito
+      exitoEl.textContent = '✅ Cuenta creada exitosamente. Redirigiendo...';
+      exitoEl.style.display = 'block';
+
+      // Guardar token y redirigir
+      localStorage.setItem('token', data.token);
+      localStorage.setItem('usuario', JSON.stringify(data.usuario));
+
+      setTimeout(() => {
         window.location.href = '/index.html';
-      } else {
-        errorEl.textContent = data.mensaje;
-        errorEl.style.display = 'block';
-      }
+      }, 1500);
+
+    } else {
+      errorEl.textContent = data.mensaje || 'Error al registrar';
+      errorEl.style.display = 'block';
+    }
+  } catch (err) {
+    errorEl.textContent = 'No se pudo conectar con el servidor';
+    errorEl.style.display = 'block';
+  }
+
     }
   </script>
 </body>

@@ -8,10 +8,10 @@ const app = express();
 app.use(express.json());
 app.use(express.static('public'));
 
-// Rutas públicas (no requieren login)
+// ✅ PÚBLICAS — sin token
 app.use('/api/auth', require('./routes/auth'));
 
-// Rutas protegidas (requieren token)
+// 🔒 PROTEGIDAS — con token
 app.use('/api/libros',    verificarToken, require('./routes/libros'));
 app.use('/api/usuarios',  verificarToken, require('./routes/usuarios'));
 app.use('/api/prestamos', verificarToken, require('./routes/prestamos'));
